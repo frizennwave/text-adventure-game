@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://66727vgalqn1"]
+
+[ext_resource type="Script" uid="uid://smn01vn0gwsa" path="res://input_response.gd" id="1_6q7cv"]
+[ext_resource type="FontFile" uid="uid://gyw8hdpsv7hc" path="res://fonts/IBMPlexMono-Regular.ttf" id="1_8bgyy"]
+
+[node name="InputResponse" type="VBoxContainer" unique_id=887231715]
+script = ExtResource("1_6q7cv")
+
+[node name="InputHistory" type="Label" parent="." unique_id=1485516344]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6313726, 0.6313726, 0.6313726, 1)
+theme_override_fonts/font = ExtResource("1_8bgyy")
+theme_override_font_sizes/font_size = 24
+text = " > This is what the user typed"
+
+[node name="Response" type="Label" parent="." unique_id=93739377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8bgyy")
+theme_override_font_sizes/font_size = 28
+text = "This is what the game will give back"

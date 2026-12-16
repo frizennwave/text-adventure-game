@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dh11xadjnt5le"]
+
+[ext_resource type="Script" uid="uid://0quru75bx5ux" path="res://input.gd" id="1_80nbo"]
+[ext_resource type="FontFile" uid="uid://gyw8hdpsv7hc" path="res://fonts/IBMPlexMono-Regular.ttf" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bektxdcwnjoff" path="res://game.gd" id="1_feb5d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2xid7"]
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5hjsj"]
+bg_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40pec"]
+bg_color = Color(0.28627452, 0.28627452, 0.28627452, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2xid7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e2o6t"]
+
+[node name="Game" type="Control" unique_id=501343986]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_feb5d")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=403264970]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2xid7")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=673253592]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer" unique_id=1757010143]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GameInfo" type="PanelContainer" parent="Background/MarginContainer/Rows" unique_id=1236922894]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hjsj")
+
+[node name="Scroll" type="ScrollContainer" parent="Background/MarginContainer/Rows/GameInfo" unique_id=1817538437]
+layout_mode = 2
+
+[node name="HitoryRows" type="VBoxContainer" parent="Background/MarginContainer/Rows/GameInfo/Scroll" unique_id=1042161599]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="InputArea" type="PanelContainer" parent="Background/MarginContainer/Rows" unique_id=1013378129]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_40pec")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/Rows/InputArea" unique_id=105544660]
+layout_mode = 2
+
+[node name="Caret" type="Label" parent="Background/MarginContainer/Rows/InputArea/HBoxContainer" unique_id=13921216]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_e2o6t")
+theme_override_font_sizes/font_size = 28
+text = " > "
+
+[node name="Input" type="LineEdit" parent="Background/MarginContainer/Rows/InputArea/HBoxContainer" unique_id=961855935]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_e2o6t")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2xid7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e2o6t")
+max_length = 48
+script = ExtResource("1_80nbo")
+
+[connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/Input" to="." method="_on_input_text_submitted"]
+[connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/Input" to="Background/MarginContainer/Rows/InputArea/HBoxContainer/Input" method="_on_text_submitted"]
